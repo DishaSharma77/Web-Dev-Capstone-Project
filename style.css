@@ -1,0 +1,1675 @@
+/* =========================================
+   PAYFLEX FINTECH DASHBOARD
+   HTML5 + CSS3
+   ========================================= */
+
+
+/* 1. ROOT VARIABLES */
+
+:root {
+    font-size: 16px;
+
+    --primary: #2458e6;
+    --primary-dark: #173da8;
+    --secondary: #10b99a;
+
+    --navy: #14264b;
+    --text: #344563;
+    --muted: #718096;
+
+    --background: #f5f8ff;
+    --white: #ffffff;
+    --border: #e4eaf5;
+
+    --shadow: 0 12px 35px rgba(24, 52, 105, 0.08);
+    --shadow-hover: 0 20px 45px rgba(24, 52, 105, 0.15);
+
+    --radius: 1rem;
+    --radius-large: 1.5rem;
+
+    --spacing: 1rem;
+    --section-padding: 5rem;
+}
+
+
+/* 2. GLOBAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: min(90%, 1200px);
+    margin-inline: auto;
+}
+
+section {
+    scroll-margin-top: 5rem;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 1000;
+    padding: 0.8rem 1.2rem;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--primary);
+    color: var(--white);
+}
+
+
+/* 3. BUTTONS */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+
+    min-height: 3rem;
+    padding: 0.75rem 1.6rem;
+
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    border: 1px solid transparent;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 6px 18px rgba(36, 88, 230, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(36, 88, 230, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+
+/* 4. HEADER AND NAVIGATION */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-wrapper {
+    min-height: 5rem;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.logo {
+    color: var(--navy);
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-cta {
+    min-height: 2.7rem;
+    padding: 0.65rem 1.3rem;
+    font-size: 0.82rem;
+}
+
+
+/* 5. HERO SECTION */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    padding: 5rem 0 6rem;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(16, 185, 154, 0.13),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #edf4ff 0%,
+            #f7faff 55%,
+            #eaf8f7 100%
+        );
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+.hero-content {
+    animation: fadeUp 0.8s ease both;
+}
+
+.eyebrow {
+    display: inline-block;
+
+    margin-bottom: 1rem;
+
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hero h1 {
+    color: var(--navy);
+    font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-description {
+    max-width: 33rem;
+    margin: 1.5rem 0;
+
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+
+    margin-top: 1.5rem;
+
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.trust-icon {
+    display: inline-grid;
+    place-items: center;
+
+    width: 1.3rem;
+    height: 1.3rem;
+
+    color: var(--white);
+    background: var(--secondary);
+    border-radius: 50%;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.trust-divider {
+    color: #c2cbdc;
+}
+
+
+/* 6. DASHBOARD PREVIEW */
+
+.hero-visual {
+    position: relative;
+    padding: 1.5rem;
+}
+
+.dashboard-card {
+    position: relative;
+    z-index: 1;
+
+    padding: 2rem;
+
+    background: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-hover);
+
+    transform: rotate(1deg);
+    transition: transform 0.4s ease;
+}
+
+.dashboard-card:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.small-label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.dashboard-top h2 {
+    margin-top: 0.5rem;
+
+    color: var(--navy);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.balance-icon {
+    display: grid;
+    place-items: center;
+
+    width: 3rem;
+    height: 3rem;
+
+    background: #edf3ff;
+    color: var(--primary);
+    border-radius: 1rem;
+
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.balance-change {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+
+    margin-top: 0.7rem;
+
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.balance-change span:first-child {
+    color: #079b78;
+    font-weight: 700;
+}
+
+.chart-area {
+    margin-top: 2rem;
+}
+
+.chart-labels {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 1rem;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.chart-labels span:last-child {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.chart-bars {
+    height: 10rem;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.8rem;
+
+    padding: 0 0.5rem;
+
+    border-bottom: 1px solid var(--border);
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 48px,
+        #edf1f8 49px,
+        transparent 50px
+    );
+}
+
+.chart-bar {
+    flex: 1;
+    height: var(--height);
+
+    background: linear-gradient(
+        180deg,
+        #91b6ff,
+        #d6e5ff
+    );
+
+    border-radius: 0.4rem 0.4rem 0 0;
+    transition: all 0.3s ease;
+}
+
+.chart-bar:hover {
+    background: var(--primary);
+    transform: scaleY(1.05);
+    transform-origin: bottom;
+}
+
+.active-bar {
+    background: linear-gradient(
+        180deg,
+        #2458e6,
+        #8eb4ff
+    );
+}
+
+.chart-days {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 0.7rem;
+
+    color: var(--muted);
+    font-size: 0.65rem;
+}
+
+.dashboard-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 1.8rem;
+    padding-top: 1.2rem;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 0.8rem;
+}
+
+.dashboard-bottom strong {
+    color: var(--navy);
+}
+
+.floating-card {
+    position: absolute;
+    right: -0.5rem;
+    bottom: -0.5rem;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    padding: 1rem 1.3rem;
+
+    background: var(--white);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-hover);
+
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.payment-icon {
+    display: grid;
+    place-items: center;
+
+    width: 2.5rem;
+    height: 2.5rem;
+
+    background: #e5f9f2;
+    color: #079b78;
+
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.floating-card strong {
+    color: var(--navy);
+    font-size: 0.75rem;
+}
+
+.floating-card p {
+    color: #079b78;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+
+/* 7. PAYMENT PARTNERS */
+
+.payment-partners {
+    padding: 2rem 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.partner-heading {
+    margin-bottom: 1.3rem;
+
+    color: var(--muted);
+    text-align: center;
+
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.partner-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+.partner-list li {
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+.visa {
+    color: #173da8;
+    font-style: italic;
+}
+
+.mastercard {
+    display: flex;
+    align-items: center;
+}
+
+.mastercard span {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #e53935;
+}
+
+.mastercard span + span {
+    margin-left: -0.6rem;
+    background: #f7a928;
+    opacity: 0.9;
+}
+
+.rupay {
+    color: #6655c6;
+}
+
+.paypal {
+    color: #1674b8;
+}
+
+.upi {
+    color: #4d5d80;
+}
+
+
+/* 8. FINANCIAL STATISTICS */
+
+.stats-section {
+    padding: 3rem 0;
+
+    background: linear-gradient(
+        120deg,
+        #1e4ed8,
+        #285fe8 55%,
+        #168bba
+    );
+
+    color: var(--white);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+
+    width: 2.5rem;
+    height: 2.5rem;
+
+    margin: 0 auto 0.7rem;
+
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 0.8rem;
+
+    font-size: 1.2rem;
+}
+
+.stat-item h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.stat-item p {
+    color: #e1eaff;
+    font-size: 0.8rem;
+}
+
+
+/* 9. GENERAL SECTION STYLING */
+
+.section {
+    padding: var(--section-padding) 0;
+}
+
+.section-heading {
+    max-width: 45rem;
+    margin: 0 auto 3rem;
+
+    text-align: center;
+}
+
+.section-heading h2,
+.analytics-content h2,
+.contact-content h2 {
+    color: var(--navy);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.section-heading h2 span,
+.analytics-content h2 span,
+.contact-content h2 span {
+    color: var(--primary);
+}
+
+.section-heading p {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+
+/* 10. FEATURES */
+
+.features-section {
+    background: var(--background);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.feature-card {
+    padding: 2rem;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: #c5d6ff;
+}
+
+.feature-icon {
+    display: grid;
+    place-items: center;
+
+    width: 3.5rem;
+    height: 3.5rem;
+
+    margin-bottom: 1.5rem;
+
+    border-radius: 1rem;
+    font-size: 1.5rem;
+}
+
+.purple {
+    background: #f0eaff;
+}
+
+.blue {
+    background: #e9f1ff;
+}
+
+.orange {
+    background: #fff1df;
+}
+
+.green {
+    background: #e3f9ee;
+}
+
+.pink {
+    background: #ffe8f0;
+}
+
+.teal {
+    background: #e2f8f7;
+}
+
+.feature-card h3 {
+    margin-bottom: 0.7rem;
+
+    color: var(--navy);
+    font-size: 1.05rem;
+}
+
+.feature-card p {
+    margin-bottom: 1.3rem;
+
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+.text-link {
+    color: var(--primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.text-link:hover {
+    color: var(--primary-dark);
+    letter-spacing: 0.3px;
+}
+
+
+/* 11. HOW IT WORKS */
+
+.how-section {
+    background: linear-gradient(
+        135deg,
+        #edf3ff,
+        #f7faff
+    );
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.step-card {
+    position: relative;
+
+    padding: 2rem 1.5rem;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+    text-align: center;
+
+    transition: all 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.step-number {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+
+    color: #d5e0f6;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.step-icon {
+    display: grid;
+    place-items: center;
+
+    width: 4rem;
+    height: 4rem;
+
+    margin: 0 auto 1.5rem;
+
+    background: #edf3ff;
+    border-radius: 50%;
+
+    font-size: 1.6rem;
+}
+
+.step-card h3 {
+    margin-bottom: 0.8rem;
+
+    color: var(--navy);
+    font-size: 1rem;
+}
+
+.step-card p {
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+
+/* 12. ANALYTICS */
+
+.analytics-section {
+    background: var(--white);
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5rem;
+}
+
+.analytics-visual {
+    padding: 1rem;
+}
+
+.analytics-card {
+    padding: 2rem;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-hover);
+}
+
+.analytics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.analytics-header h3 {
+    margin-top: 0.4rem;
+    color: var(--navy);
+    font-size: 1rem;
+}
+
+.analytics-badge {
+    padding: 0.4rem 0.7rem;
+
+    color: #079b78;
+    background: #e5f9f2;
+    border-radius: 2rem;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.analytics-total {
+    margin: 1.5rem 0;
+
+    color: var(--navy);
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+.analytics-total span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.analytics-chart {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.7rem;
+
+    height: 13rem;
+}
+
+.chart-line {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    color: var(--muted);
+    font-size: 0.65rem;
+}
+
+.analytics-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 0.5rem;
+
+    border-bottom: 1px solid var(--border);
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 48px,
+        #edf1f8 49px,
+        transparent 50px
+    );
+}
+
+.analytics-bar {
+    width: 8%;
+
+    height: var(--height);
+
+    background: linear-gradient(
+        180deg,
+        #8cb0ff,
+        #d8e5ff
+    );
+
+    border-radius: 0.4rem 0.4rem 0 0;
+    transition: all 0.3s ease;
+}
+
+.analytics-bar:hover {
+    background: var(--primary);
+}
+
+.analytics-legend {
+    display: flex;
+    justify-content: space-around;
+
+    margin-top: 0.8rem;
+
+    color: var(--muted);
+    font-size: 0.65rem;
+}
+
+.analytics-content p {
+    margin: 1.3rem 0;
+
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.analytics-list {
+    display: grid;
+    gap: 0.8rem;
+
+    margin-bottom: 2rem;
+
+    color: var(--text);
+    font-size: 0.85rem;
+}
+
+.analytics-list li::first-letter {
+    color: var(--secondary);
+}
+
+
+/* 13. PRICING */
+
+.pricing-section {
+    background: var(--background);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 25rem));
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+}
+
+.pricing-card {
+    position: relative;
+
+    padding: 2.5rem;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+
+    transition: all 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pricing-card h3 {
+    color: var(--navy);
+    font-size: 1.4rem;
+}
+
+.pricing-description {
+    margin-top: 0.5rem;
+
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.price {
+    margin: 1.5rem 0;
+
+    color: var(--navy);
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.price span {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.pricing-card .btn {
+    width: 100%;
+}
+
+.pricing-list {
+    display: grid;
+    gap: 0.9rem;
+
+    margin-top: 2rem;
+
+    color: var(--text);
+    font-size: 0.85rem;
+}
+
+.pricing-list li::first-letter {
+    color: var(--secondary);
+}
+
+.featured-plan {
+    border: 2px solid var(--primary);
+}
+
+.popular-label {
+    position: absolute;
+    top: -1rem;
+    right: 1.5rem;
+
+    padding: 0.4rem 1rem;
+
+    background: var(--primary);
+    color: var(--white);
+
+    border-radius: 2rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.pricing-note {
+    margin-top: 2rem;
+
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+
+/* 14. CONTACT */
+
+.contact-section {
+    background: linear-gradient(
+        120deg,
+        #edf4ff,
+        #f7faff
+    );
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 5rem;
+}
+
+.contact-content p {
+    margin: 1.5rem 0;
+
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.contact-list {
+    display: grid;
+    gap: 0.8rem;
+
+    color: var(--text);
+    font-size: 0.85rem;
+}
+
+.contact-list li::first-letter {
+    color: var(--secondary);
+}
+
+.contact-form {
+    padding: 2.5rem;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-hover);
+}
+
+.contact-form h3 {
+    color: var(--navy);
+    font-size: 1.4rem;
+}
+
+.contact-form > p {
+    margin: 0.5rem 0 1.5rem;
+
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.form-group {
+    display: grid;
+    gap: 0.5rem;
+
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    color: var(--navy);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+
+    padding: 0.9rem 1rem;
+
+    background: #f8faff;
+    border: 1px solid #dce4f2;
+    border-radius: 0.7rem;
+
+    color: var(--navy);
+    font-size: 0.85rem;
+
+    transition: all 0.25s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(36, 88, 230, 0.1);
+    background: var(--white);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 6rem;
+}
+
+.form-button {
+    width: 100%;
+    border: none;
+}
+
+.form-note {
+    margin-top: 1rem;
+
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.7rem;
+}
+
+
+/* 15. FOOTER */
+
+.site-footer {
+    padding: 4rem 0 1.5rem;
+
+    background: #111e38;
+    color: #d5deef;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+
+    padding-bottom: 3rem;
+}
+
+.footer-logo {
+    color: var(--white);
+}
+
+.footer-brand p {
+    max-width: 18rem;
+    margin-top: 1rem;
+
+    color: #a8b6d1;
+    font-size: 0.85rem;
+}
+
+.footer-column h3 {
+    margin-bottom: 1.2rem;
+
+    color: var(--white);
+    font-size: 0.9rem;
+}
+
+.footer-column ul {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.footer-column a {
+    color: #a8b6d1;
+    font-size: 0.8rem;
+}
+
+.footer-column a:hover {
+    color: var(--white);
+    padding-left: 3px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    padding-top: 1.5rem;
+
+    border-top: 1px solid #2b3954;
+
+    color: #a8b6d1;
+    font-size: 0.75rem;
+}
+
+
+/* 16. ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatCard {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* 17. TABLET RESPONSIVENESS
+   Screens up to 1024px
+*/
+
+@media (max-width: 1024px) {
+
+    :root {
+        --section-padding: 4rem;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .nav-wrapper {
+        gap: 1rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .hero-grid {
+        gap: 2rem;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero-visual {
+        padding: 1rem;
+    }
+
+    .dashboard-card {
+        padding: 1.5rem;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics-grid,
+    .contact-grid {
+        gap: 3rem;
+    }
+
+    .footer-grid {
+        gap: 2rem;
+    }
+}
+
+
+/* 18. MOBILE AND SMALL TABLET
+   Screens up to 768px
+*/
+
+@media (max-width: 768px) {
+
+    :root {
+        --section-padding: 3.5rem;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .nav-wrapper {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 1rem 0;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.6rem 1rem;
+    }
+
+    .nav-links a {
+        font-size: 0.78rem;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .hero {
+        padding: 3.5rem 0 4rem;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 8vw, 3.5rem);
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
+    .hero-trust {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 32rem;
+        margin: 0 auto;
+    }
+
+    .dashboard-card {
+        transform: none;
+    }
+
+    .floating-card {
+        right: 0;
+    }
+
+    .partner-list {
+        gap: 1.5rem;
+    }
+
+    .partner-list li {
+        font-size: 1.2rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem 1rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .analytics-visual {
+        padding: 0;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 32rem;
+        margin: 0 auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-heading {
+        margin-bottom: 2rem;
+    }
+}
+
+
+/* 19. SMALL MOBILE
+   Screens up to 480px
+*/
+
+@media (max-width: 480px) {
+
+    :root {
+        --section-padding: 2.8rem;
+    }
+
+    body {
+        font-size: 0.95rem;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .nav-wrapper {
+        gap: 0.7rem;
+    }
+
+    .nav-links {
+        gap: 0.4rem 0.8rem;
+    }
+
+    .nav-links a {
+        font-size: 0.72rem;
+    }
+
+    .hero {
+        padding: 2.8rem 0 3rem;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 0.85rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 18rem;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-trust {
+        font-size: 0.68rem;
+    }
+
+    .hero-visual {
+        padding: 0;
+    }
+
+    .dashboard-card {
+        padding: 1.2rem;
+    }
+
+    .dashboard-top h2 {
+        font-size: 1.6rem;
+    }
+
+    .chart-bars {
+        height: 7rem;
+        gap: 0.4rem;
+    }
+
+    .floating-card {
+        right: 0.3rem;
+        bottom: -1.5rem;
+        padding: 0.7rem 0.9rem;
+    }
+
+    .floating-card strong {
+        font-size: 0.65rem;
+    }
+
+    .floating-card p {
+        font-size: 0.8rem;
+    }
+
+    .partner-list {
+        gap: 1rem;
+    }
+
+    .partner-list li {
+        font-size: 1rem;
+    }
+
+    .stats-grid {
+        gap: 1.5rem 0.5rem;
+    }
+
+    .stat-item h2 {
+        font-size: 1.4rem;
+    }
+
+    .stat-item p {
+        font-size: 0.7rem;
+    }
+
+    .section-heading h2,
+    .analytics-content h2,
+    .contact-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .feature-card,
+    .step-card {
+        padding: 1.5rem;
+    }
+
+    .analytics-card {
+        padding: 1.2rem;
+    }
+
+    .analytics-total {
+        font-size: 1.5rem;
+    }
+
+    .analytics-chart {
+        height: 10rem;
+        grid-template-columns: 2.5rem 1fr;
+    }
+
+    .pricing-card {
+        padding: 1.8rem;
+    }
+
+    .contact-form {
+        padding: 1.5rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        font-size: 0.7rem;
+    }
+}
+
+
+/* 20. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
